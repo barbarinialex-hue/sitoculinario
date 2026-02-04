@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ ricetta[1] }} - La Cucina Italiana</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; max-width: 800px; margin: auto; padding: 20px; color: #333; background-color: #f9f9f9; }
+        .box { background: #fff; border-left: 5px solid #d32f2f; padding: 15px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 0 4px 4px 0; }
+        h1 { color: #d32f2f; margin-bottom: 10px; }
+        .back-link { text-decoration: none; color: #555; font-weight: bold; display: inline-block; margin-bottom: 20px; }
+        .back-link:hover { color: #d32f2f; }
+        .genre-container { margin-bottom: 20px; }
+        .genre-badge { background: #eee; padding: 5px 12px; border-radius: 20px; margin-right: 8px; font-size: 0.9em; color: #666; border: 1px solid #ddd; }
+        .price-tag { font-size: 1.5em; color: #2e7d32; font-weight: bold; margin: 0; }
+        .wine-tag { background: #673ab7; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.9em; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 5px; }
+        
+        .btn { background-color: #d32f2f; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn:hover { background-color: #b71c1c; }
+        select, input[type="number"] { padding: 5px; border-radius: 4px; border: 1px solid #ccc; margin: 0 10px; }
+        label { font-weight: bold; }
+        
+        .alert-login { background: #fff3cd; padding: 15px; border-radius: 5px; border: 1px solid #ffeeba; color: #856404; }
+        .alert-login a { color: #533f03; font-weight: bold; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <a href="/" class="back-link">← Torna all'elenco ricette</a>
+
+    <h1>{{ ricetta[1] }}</h1>
+
+    <div class="genre-container">
+        {% for g in generi %}
+        <span class="genre-badge">{{ g[0] }}</span>
+        {% endfor %}
+    </div>
+
+    <div class="box">
+        <h3>Costo stimato per persona</h3>
+        <p class="price-tag">€{{ "%.2f"|format(ricetta[3]) if ricetta[3] else '0.00' }}</p>
+    </div>
+
+    <div class="box">
+        {% if session.logged_in %}
+            <h3>🛒 Acquista questa ricetta</h3>
+            <form action="/aggiungi_carrello" method="POST">
+                <input type="hidden" name="id_ricetta" value="{{ ricetta[0] }}"> 
+                <input type="hidden" name="titolo" value="{{ ricetta[1] }}">
+                <input type="hidden" name="prezzo_ricetta" value="{{ ricetta[3] }}">
+
+                <p>
+                    <label>Per quante persone?</label>
+                    <input type="number" name="num_persone" value="1" min="1">
+                </p>
+
+                <p>
+                    <label>Vino abbinato?</label>
+                    <select name="id_vino">
+                        <option value="">Nessun vino</option>
+                        {% for v in vini %}
+                            <option value="{{ v[0] }}">{{ v[0] }} (+ €15.00)</option>
+                        {% endfor %}
+                    </select>
+                    <input type="hidden" name="prezzo_vino" value="15.00">
+                </p>
+
+                <button type="submit" class="btn">Aggiungi al Carrello</button>
+            </form>
+        {% else %}
+            <h3>🛒 Vuoi cucinare questo piatto?</h3>
+            <p>Il costo stimato è di <strong>€{{ "%.2f"|format(ricetta[3]) if ricetta[3] else '0.00' }}</strong> per persona.</p>
+            <div class="alert-login">
+                <strong>Attenzione:</strong> Devi <a href="/login">effettuare l'accesso</a> per personalizzare l'ordine, aggiungere il vino e procedere all'acquisto.
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="box">
+        <h3>Ingredienti</h3>
+        <ul>
+            {% for ing in ingredienti %}
+            <li><strong>{{ ing[1] }}</strong> di {{ ing[0] }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="box">
+        <h3>Preparazione</h3>
+        <p style="white-space: pre-line;">{{ ricetta[2] }}</p>
+    </div>
+
+    <div class="box">
+        <h3>🍷 Vini Consigliati</h3>
+        {% if vini %}
+            {% for v in vini %}
+                <p><strong>{{ v[0] }}</strong> (Annata: {{ v[1] }}) - <span class="wine-tag">{{ v[2] }}</span></p>
+            {% endfor %}
+        {% else %}
+            <p>Nessun vino consigliato per questa ricetta.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

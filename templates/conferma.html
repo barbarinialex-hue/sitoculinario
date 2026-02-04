@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Acquisto Confermato</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f4; }
+        .card { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: inline-block; }
+        h1 { color: #2e7d32; }
+        .order-id { font-size: 1.2em; color: #555; margin: 20px 0; }
+        .btn-home { background: #d32f2f; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>✅ Grazie per il tuo acquisto!</h1>
+        <p>L'ordine è stato registrato con successo nel nostro database.</p>
+        <div class="order-id">Numero Ordine: <strong>#{{ id_ordine }}</strong></div>
+        <p>Il tuo carrello è stato svuotato.</p>
+        <br>
+        <a href="/" class="btn-home">Torna alla Homepage</a>
+    </div>
+
+</body>
+</html>

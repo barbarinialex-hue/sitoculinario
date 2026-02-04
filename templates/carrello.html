@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Il Tuo Carrello - La Cucina Italiana</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; max-width: 900px; margin: auto; padding: 20px; background: #f4f4f4; color: #333; }
+        h1 { color: #d32f2f; display: flex; align-items: center; gap: 10px; }
+        
+        table { width: 100%; border-collapse: collapse; background: white; margin-top: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 15px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #d32f2f; color: white; text-transform: uppercase; font-size: 0.9em; }
+        
+        .totale-box { text-align: right; font-size: 1.5em; font-weight: bold; padding: 20px; background: white; margin-top: 2px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        
+        .actions-container { margin-top: 20px; display: flex; justify-content: space-between; align-items: center; }
+        
+        .btn-checkout { background: #2e7d32; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; border: none; cursor: pointer; font-size: 1em; font-weight: bold; transition: background 0.3s; }
+        .btn-checkout:hover { background: #1b5e20; }
+        
+        .btn-continua { color: #d32f2f; text-decoration: none; font-weight: bold; }
+        .btn-continua:hover { text-decoration: underline; }
+        
+        .btn-svuota { color: #666; text-decoration: none; font-size: 0.9em; padding: 5px 10px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-svuota:hover { background: #eee; color: #d32f2f; }
+        
+        .remove-link { color: #d32f2f; text-decoration: none; font-weight: bold; font-size: 0.9em; }
+        .remove-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <h1>🛒 Il Tuo Carrello</h1>
+    <a href="/" class="btn-continua">← Torna alle ricette</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ricetta</th>
+                <th>Persone</th>
+                <th>Vino Abbinato</th>
+                <th>Prezzo</th>
+                <th>Azione</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in carrello %}
+            <tr>
+                <td><strong>{{ item.titolo }}</strong></td>
+                <td>{{ item.num_persone }}</td>
+                <td>{{ item.id_vino if item.id_vino else 'Nessuno' }}</td>
+                <td>€{{ "%.2f"|format(item.costo_parziale) }}</td>
+                <td>
+                    <a href="/rimuovi_articolo/{{ loop.index0 }}" class="remove-link" title="Rimuovi questo articolo">❌ Rimuovi</a>
+                </td>
+            </tr>
+            {% endfor %}
+            {% if not carrello %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 40px; color: #888;">Il tuo carrello è vuoto.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    {% if carrello %}
+    <div class="totale-box">
+        Totale Complessivo: <span style="color: #2e7d32;">€{{ "%.2f"|format(totale) }}</span>
+    </div>
+
+    <div class="actions-container">
+        <a href="/svuota_carrello" class="btn-svuota" onclick="return confirm('Sei sicuro di voler svuotare tutto il carrello?')">Svuota intero carrello</a>
+        
+        <form action="/checkout" method="POST">
+            <button type="submit" class="btn-checkout">Conferma Acquisto e Paga</button>
+        </form>
+    </div>
+    {% endif %}
+
+</body>
+</html>
